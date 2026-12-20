@@ -64,10 +64,10 @@ body.fabrics footer,body.fabrics #stick,body.fabrics .modes,body.fabrics #callou
 #curtainPanel .timber{margin:8px 0}#curtainPanel .timber b{max-width:99px}
 #curtainPanel .tones button:before{background:repeating-linear-gradient(85deg,#855c3714 0px,transparent 1px,transparent 2px),repeating-linear-gradient(0deg,#fff2 0px,transparent 1px,transparent 3px),var(--grain)}
 #tint0{--grain:#fff7e7}#tint1{--grain:#dbc3a0}#tint2{--grain:#99aa88}#tint3{--grain:#899cb0}#tint4{--grain:#bf826b}
-:is(#fabricColor,#chairColor){width:27px;height:27px;cursor:pointer;border:0;padding:0;border-radius:50%;outline-offset:2px;appearance:none;-webkit-appearance:none;background:conic-gradient(#c87356,#eac781,#b0cc9d,#7caebd,#aa96cc,#cd7599,#c87356);overflow:hidden}
-:is(#fabricColor,#chairColor)::-webkit-color-swatch-wrapper{padding:5px}
-:is(#fabricColor,#chairColor)::-webkit-color-swatch{border:1.6px solid white;border-radius:50%}
-:is(#fabricColor,#chairColor)::-moz-color-swatch{border:4px solid transparent;border-radius:50%}
+:is(#fabricColor,#chairColor,#ovenColor){width:27px;height:27px;cursor:pointer;border:0;padding:0;border-radius:50%;outline-offset:2px;appearance:none;-webkit-appearance:none;background:conic-gradient(#c87356,#eac781,#b0cc9d,#7caebd,#aa96cc,#cd7599,#c87356);overflow:hidden}
+:is(#fabricColor,#chairColor,#ovenColor)::-webkit-color-swatch-wrapper{padding:5px}
+:is(#fabricColor,#chairColor,#ovenColor)::-webkit-color-swatch{border:1.6px solid white;border-radius:50%}
+:is(#fabricColor,#chairColor,#ovenColor)::-moz-color-swatch{border:4px solid transparent;border-radius:50%}
 #curtainPanel .textileRange{display:grid;grid-template-columns:79px 1fr 38px;gap:9px;margin:2px 0;font-size:13px;min-height:32px}
 .textileRange b{text-align:right}.textileRange input{min-width:0;touch-action:none}
 .curtainBottom{margin-top:10px;border-top:1px solid #69533b23;padding-top:12px}
@@ -91,7 +91,7 @@ body.fabrics footer,body.fabrics #stick,body.fabrics .modes,body.fabrics #callou
  #curtainPanel .timber{margin:0}.curtainTypes button{min-height:35px;font-size:12px;padding:4px 0}
  #curtainPanel .textileRange{margin:0;min-height:29px}.curtainBottom{padding-top:5px;margin-top:4px}
 }
-@media(max-width:349px){#curtainPanel{padding-left:11px;padding-right:11px}#curtainPanel .textileRange{grid-template-columns:73px 1fr 36px}#curtainPanel .tones button{width:28px}#curtainPanel .customTint{width:26px}:is(#fabricColor,#chairColor){width:23px;height:23px}}
+@media(max-width:349px){#curtainPanel{padding-left:11px;padding-right:11px}#curtainPanel .textileRange{grid-template-columns:73px 1fr 36px}#curtainPanel .tones button{width:28px}#curtainPanel .customTint{width:26px}:is(#fabricColor,#chairColor,#ovenColor){width:23px;height:23px}}
 
 
 @media(max-width:366px),(max-height:540px){
@@ -271,6 +271,57 @@ body.printSizing #stick,body.printSizing #bedroomTools,body.printSizing #hallArt
  #bedArtActions label{font-size:12px;margin:0}
  #bedArtActions .printRow{margin:0;flex:1}
 }
+
+/* Kitchen appliances */
+body.ovenEdit :is(footer,#stick,.modes,#callout){display:none}
+#ovenPanel{width:min(352px,calc(100vw - 20px));right:20px;top:50%;transform:translateY(-46%);padding:16px 21px;max-height:92dvh;overflow:auto}
+#ovenPanel h2{font-size:21px}
+#ovenPanel .switcher{margin:9px 0 15px}
+#ovenPanel .switcher button{font-size:13px;padding:0 6px}
+.ovenLabel{font-size:14px;margin-bottom:4px}
+.ovenLabel span{font-size:12px;color:#78695b}
+#ovenPanel .tones :is(button,.customTint){width:14%;height:43px;min-height:36px}
+#ovenPanel .tones button:before{width:30px;height:30px;background:linear-gradient(140deg,#fff3,transparent 58%,#0001),var(--grain)}
+#ovenPanel #ovenTone1:before{background:linear-gradient(112deg,#8c9095,#d6d8dd 44%,#a4a6a8 73%,#b4b6bb)}
+#ovenColor{width:30px;height:30px;outline-offset:2px}
+.ovenEnd{border-top:1px solid #69533b23;margin-top:12px;padding-top:12px}
+#ovenReset{font-size:13px;padding:0 3px;color:#814329}
+#ovenDone{color:white;background:var(--ink);padding:0 22px}
+@media(max-width:700px) and (min-height:536px){
+ #kitchenTools{display:grid;grid-template-columns:1fr 1fr;gap:6px;max-width:calc(100vw - 140px)}
+ #kitchenTools button{font-size:12px;gap:5px;padding:0 11px}
+ #kitchenTools svg{width:16px}
+}
+@media(max-width:400px) and (min-height:536px){
+ #kitchenTools button{padding:0 7px}
+}
+@media(max-width:374px) and (min-height:536px){
+ #kitchenTools svg{display:none}
+}
+@media(max-width:899px) and (min-height:541px),(max-width:559px){
+ #ovenPanel{width:min(390px,calc(100vw - 18px));padding:10px 16px 13px;top:auto;bottom:max(9px,env(safe-area-inset-bottom));right:50%;transform:translateX(50%)}
+ #ovenPanel .switcher{margin:4px 0 10px}
+ #ovenPanel .ovenEnd{margin-top:7px;padding-top:8px}
+}
+@media(max-height:540px){
+ body.ovenEdit header{display:none}
+ #ovenPanel{padding:8px 12px}
+ #ovenPanel .switcher{margin:3px 0 7px}
+ #ovenPanel .ovenEnd{margin-top:5px;padding-top:7px}
+ #ovenPanel button{min-height:32px}
+ #ovenPanel .switcher button{font-size:12px;padding:0 3px}
+ #ovenPanel .tones button:before,#ovenColor{width:25px;height:25px}
+}
+@media(max-height:540px) and (min-width:560px){
+ #ovenPanel{width:min(342px,44vw);right:6px;transform:translateY(-50%)}
+}
+@media(max-height:540px) and (max-width:559px){
+ #ovenPanel{max-height:45dvh}
+}
+@media(max-width:350px){
+ #ovenPanel .tones button:before,#ovenColor{width:25px;height:25px}
+ #ovenPanel .switcher button{font-size:12px}
+}
 </style></head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0"><defs>
@@ -330,6 +381,7 @@ body.printSizing #stick,body.printSizing #bedroomTools,body.printSizing #hallArt
   <button class="glass" id="tableButton"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="7" rx="10" ry="3.5"/><path d="M10 11 8 20h8l-2-9"/></svg><span>Выбрать стол</span></button>
   <button class="glass" id="curtainsButton"><svg viewBox="0 0 24 24"><path d="M2 4h20M4 5v15h5l-2-7c2-2 3-5 3-8m10 0v15h-5l2-7c-2-2-3-5-3-8M4 13h4m8 0h4"/></svg>Шторы</button>
   <button class="glass" id="units"><svg><use href="#roomI"/></svg>Гарнитур</button>
+  <button class="glass" id="ovenButton" aria-controls="ovenPanel" title="Выбрать цвет духовки"><svg viewBox="0 0 24 24"><rect x="3" y="2.5" width="18" height="19" rx="2"/><path d="M3 8h18M6 5.3h1m3 0h4m3 0h1M7 11h10M7 14h10v4H7z"/></svg>Духовка</button>
  </div>
  <div class="context" id="options">
   <button class="glass" id="roomEditor"><svg viewBox="0 0 24 24"><path d="M2 10h20M4 10v10m16-10v10M6 10V4h12v6M7 15h10"/></svg>Стол и окно</button>
@@ -373,6 +425,19 @@ body.printSizing #stick,body.printSizing #bedroomTools,body.printSizing #hallArt
  <div class="line"><button id="hideTable">Убрать стол</button><button id="savedTable" title="Вернуть выбранный стол на 4 места">Мой стол</button><button id="tableDone">Готово</button></div>
 </aside>
 
+<aside id="ovenPanel" class="glass pop" hidden aria-labelledby="ovenHeading">
+ <div class="line"><h2 id="ovenHeading">Цвет духовки</h2><button class="close" id="ovenClose" aria-label="Закрыть"><svg><use href="#closeI"/></svg></button></div>
+ <div class="bar switcher" role="group" aria-label="Ракурс техники">
+  <button id="ovenView0">Вблизи</button><button id="ovenView1">Сверху</button><button id="ovenView2">Гарнитур</button>
+ </div>
+ <div class="line ovenLabel"><b id="ovenToneName" aria-live="polite"></b><span>2 конфорки · 30 см</span></div>
+ <div class="tones" role="group" aria-label="Оттенок фасада духовки">
+  <button id="ovenTone0"></button><button id="ovenTone1"></button><button id="ovenTone2"></button>
+  <button id="ovenTone3"></button><button id="ovenTone4"></button><button id="ovenTone5"></button>
+  <span class="customTint" title="Свой оттенок"><input id="ovenColor" type="color" aria-label="Свой цвет духовки" value="#b68070"></span>
+ </div>
+ <div class="line ovenEnd"><button id="ovenReset">Сбросить</button><button id="ovenDone">Готово</button></div>
+</aside>
 <aside class="glass pop" id="curtainPanel" hidden aria-label="Примерка штор">
  <div class="line">
    <h2>Шторы</h2>
@@ -475,7 +540,7 @@ body.printSizing #stick,body.printSizing #bedroomTools,body.printSizing #hallArt
    <path stroke="#fffaf0" stroke-width=".24" d="M3.64 3.27v.92m.42.18h.84m.235-2.34v.92M5.48 1.85h.84M5.48 5.97h1.04"/>
    <path fill="#fffaf0" d="M6.903 2.047h.515v.934h-.515ZM12.814 1.93h.663v.79h-.663Z"/>
    <path stroke="#84a9b9" stroke-width=".106" d="M0 .64v1.82m0 1.11v1.82M12.87 .86v1.06M14.4 .25v2.98"/>
-   <g id="model" stroke="#9c8e79" stroke-width=".027" fill="#ddd0be"><rect x="1.37" y=".022" width="1.7" height="2.08" rx=".04" fill="#e8d7bf"/><path d="M1.37 .5h1.7M2.22 .02V.5"/><rect x="3.95" y=".382" width=".5" height=".8" fill="#af7c66"/><rect x=".209" y=".022" width=".9" height=".4" fill="#bf9277"/><rect x="-.373" y=".672" height="1.755" width=".36" rx=".025" fill="#f8ead5"/><g id="tablePlan"></g><circle id="chairPlan" fill="#9da892"/><rect id="deskPlan" height=".72" fill="#d5ae83"/><rect id="seatPlan" y=".878" height="1.024" fill="#f8ead5"/><circle id="plantPlan0" fill="#719060"/><circle id="plantPlan1" fill="#879764"/><rect id="tvPlan" y="3.036" height=".074" stroke="none" fill="#303338"/><path id="footprint" fill="#8a9aad"/><path d="M.15 5.33H3.54V5.91H.04Z"/><path d="M.746 5.33v.58M1.52 5.33v.58M2.12 5.33v.58M2.61 5.4h.44v.4h-.44Z"/></g>
+   <g id="model" stroke="#9c8e79" stroke-width=".027" fill="#ddd0be"><rect x="1.37" y=".022" width="1.7" height="2.08" rx=".04" fill="#e8d7bf"/><path d="M1.37 .5h1.7M2.22 .02V.5"/><rect x="3.95" y=".382" width=".5" height=".8" fill="#af7c66"/><rect x=".209" y=".022" width=".9" height=".4" fill="#bf9277"/><rect x="-.373" y=".672" height="1.755" width=".36" rx=".025" fill="#f8ead5"/><g id="tablePlan"></g><circle id="chairPlan" fill="#9da892"/><rect id="deskPlan" height=".72" fill="#d5ae83"/><rect id="seatPlan" y=".878" height="1.024" fill="#f8ead5"/><circle id="plantPlan0" fill="#719060"/><circle id="plantPlan1" fill="#879764"/><rect id="tvPlan" y="3.036" height=".074" stroke="none" fill="#303338"/><path id="footprint" fill="#8a9aad"/><path d="M.15 5.33H3.54V5.91H.04Z"/><path d="M.746 5.33v.58M1.52 5.33v.58M2.12 5.33v.58M2.61 5.4h.44v.4h-.44Z"/><g fill="#4a4743" stroke="none"><rect x="1.67" y="5.393" width=".30" height=".51" rx=".017"/><g fill="none" stroke="#fdf9f2" stroke-width=".017"><circle cx="1.82" cy="5.779" r=".098"/><circle cx="1.82" cy="5.577" r=".077"/></g></g></g>
    <g id="pin"><path d="M0 0 -.32 -.58 Q0 -.79 .32 -.58Z" fill="#b8562c" opacity=".32"/><circle r=".126" fill="#aa5026" stroke="#fff" stroke-width=".04"/></g>
   </g>
  </svg>
@@ -485,7 +550,7 @@ body.printSizing #stick,body.printSizing #bedroomTools,body.printSizing #hallArt
 <p><strong>Осмотреться</strong>Ведите пальцем по экрану или тяните мышью. Двойное нажатие на стену выровняет взгляд.</p>
 <p><strong>Пройти</strong>Нажмите на пол или используйте клавиши WASD и стрелки. На телефоне есть джойстик слева.</p>
 <p><strong>Осмотреть детали</strong>Нажимайте на двери, выключатели, диван, шкаф, столик или картину. Кнопка «План» переносит в любую комнату.</p>
-<p><strong>Сравнить обстановку</strong>Переключатель вверху скрывает и возвращает гарнитур, стол, диван, картину и телевизор. Нажмите на картину и потяните ползунок, чтобы изменить размер. В прихожей меняется высота синей картины, в спальне ширина «Это любовь», а в гостиной общая ширина четырёх частей. В гостиной нажмите «Стол и окно», чтобы переставить рабочий стол, подобрать цветы и шторы или изменить глубину подушки на подоконнике. Нажмите «Телевизор», чтобы увидеть экран с дивана и подобрать диагональ и высоту. Нажмите на экран для включения или выключения. Кнопка «Шторы» открывает примерку на кухонном окне. Выбрать ткань можно и нажатием на само окно. На кухне нажмите на стол, чтобы поменять форму и оттенок дерева или рассадить гостей. Проход рассчитан до линии ручки духовки со стульями в показанном положении. Начальные размеры мебели оценены по фото.</p>
+<p><strong>Сравнить обстановку</strong>Переключатель вверху скрывает и возвращает гарнитур, стол, диван, картину и телевизор. Нажмите на картину и потяните ползунок, чтобы изменить размер. В прихожей меняется высота синей картины, в спальне ширина «Это любовь», а в гостиной общая ширина четырёх частей. В гостиной нажмите «Стол и окно», чтобы переставить рабочий стол, подобрать цветы и шторы или изменить глубину подушки на подоконнике. Нажмите «Телевизор», чтобы увидеть экран с дивана и подобрать диагональ и высоту. Нажмите на экран для включения или выключения. Кнопка «Шторы» открывает примерку на кухонном окне. Выбрать ткань можно и нажатием на само окно. На кухне нажмите на духовку, чтобы примерить оттенок фасада, или на варочную панель, чтобы увидеть обе конфорки сверху. Нажмите на стол, чтобы поменять форму и оттенок дерева или рассадить гостей. Проход рассчитан до линии ручки духовки со стульями в показанном положении. Начальные размеры мебели оценены по фото.</p>
 </dialog>
 <div id="loader">Открываем квартиру…</div>
 <script>/*The MIT License
@@ -1700,20 +1765,7 @@ function kitchen(){
   box(3.146,1.326,.294,.585,2.493,.551,oak,.002);
   box(2.853,1.293,.305,.019,2.58,.606,oak);
   box(.009,.435,.297,.017,.861,.584,oak);box(3.435,1.297,.301,.01,2.562,.598,oak);
-  const darkGlass=surface(0x19191b,null,.202),glass=surface(0x292828,null,.286);
-  box(1.77,.566,.579,.596,.598,.049,darkGlass,.003);
-  box(1.77,.514,.604,.577,.471,.009,0x141413,.003);
-  box(1.77,.512,.611,.423,.299,.005,glass,.002);
-  for(let i=0;i<3;i++)box(1.77,.409+i*.077,.614,.365,.003,.001,0x49433c);
-  box(1.77,.806,.605,.178,.052,.006,glass);
-  for(let k of [-1,1]){
-   cyl(1.77+k*.203,.808,.616,.031,.026,black).rotation.x=hp;
-   ring(1.77+k*.203,.808,.63,.027,.0015,steel,0);
-   box(1.77+k*.244,.716,.636,.019,.019,.066,black)
-  }
-  box(1.77,.716,.665,.52,.016,.016,silver,.003);
-  const clockTex=texture(200,66,g=>{g.fillStyle='#1b1b1c';g.fillRect(0,0,200,66);g.fillStyle='#ffe1ad';g.font='34px monospace';g.fillText('12:30',50,45)});
-  rect(1.77,.806,.61,.135,.042,basic(0xffffff,1,clockTex));
+  at(1.77,0,0,0,buildOven);
   for(let [x,X,z,Z] of [[0,.524,0,.631],[.951,2.843,0,.631],[.524,.951,0,.137],[.524,.951,.534,.631]]){
    box((x+X)/2,.878,(z+Z)/2,X-x,.033,Z-z,marbleTop,.0013);
    sheet((x+X)/2,.895,(z+Z)/2,X-x,Z-z,marbleTop,0,-hp,(X-x)/3,Z-z,x/3,1-Z)
@@ -1722,9 +1774,7 @@ function kitchen(){
   const glow=surface(0xffda96,null,.04,3,3);
   box(1.427,1.466,.044,2.827,.007,.009,glow);
   hit('strip',1.435,1.461,.05,2.79,.132,.08,toggleStrip);
-  box(1.77,.902,.317,.588,.011,.51,darkGlass,.005);
-  for(let x of [1.627,1.913])for(let z of [.179,.419])ring(x,.909,z,z>.21?.094:.074,.00115,0x4a4743);
-  for(let i=0;i<9;i++)cyl(1.68+i*.023,.909,.539,.003,.001,0xbbafa1);
+  at(1.77,.895,.317,0,buildHob);
   box(.737,.726,.334,.428,.016,.394,steel,.007);
   for(let k of [-1,1]){
    box(.737+.214*k,.812,.334,.009,.165,.4,silver);
@@ -1841,6 +1891,172 @@ function details(){
  }
  bowl(2.622,h,.277,.109,ceramic);
  for(let i=0;i<3;i++)ball(2.62+.048*cos(i*2.09),.968,.28+.048*sin(i*2.09),.042,.034,.034,0xe4ad12)
+}
+
+// Paint only the enamel parts. The glazing, steel hardware and hob stay independent.
+const ovenTones=[
+ ['Чёрный','#19191b'],['Сталь','#a8abae'],['Белый','#fcfcf9'],
+ ['Слоновая кость','#ecdbbb'],['Шалфей','#97a18a'],['Кофейный','#77554a']
+];
+const ovenKey='flat86.oven.v1',ovenFinish={tone:0,custom:'#b68070'};
+function readOven(){
+ try{
+  const v=JSON.parse(localStorage.getItem(ovenKey));
+  if(!Number.isInteger(v?.tone)||v.tone<0||v.tone>ovenTones.length||!/^#[0-9a-f]{6}$/i.test(v.custom))return;
+  ovenFinish.tone=v.tone;ovenFinish.custom=v.custom
+ }catch{}
+}
+let enamel,ovenEdit=false,ovenAngle=0;
+const hobZones=[{z:-.131,r:.098},{z:.071,r:.077}];
+function buildOven(){
+ const charcoal=surface(0x151619,null,.19),rim=surface(0x313236,null,.38);
+ box(0,.565,.579,.596,.596,.043,charcoal,.003);
+ // Don't bake the finish into the fixed cabinetry's vertex colours.
+ enamel=copyMat(surface(0xffffff,null,.12));
+ const painted=group();painted.userData.separate=true;
+ inside(painted,()=>{
+  box(0,.811,.603,.593,.103,.015,enamel,.003);
+  box(0,.507,.604,.593,.478,.019,enamel,.004)
+ });
+ box(0,.752,.601,.565,.009,.009,black);
+ box(0,.75,.606,.56,.002,.003,steel);
+ box(0,.489,.614,.455,.332,.004,charcoal,.0019);
+ const pane=texture(680,480,(g,w,h)=>{
+  const wash=g.createLinearGradient(0,0,w,h);
+  wash.addColorStop(0,'#1c1c1f');wash.addColorStop(.52,'#2b2826');wash.addColorStop(1,'#111216');
+  g.fillStyle=wash;g.fillRect(0,0,w,h);
+  for(const y of [114,241,368]){
+   g.strokeStyle='#483f38';g.lineWidth=2;
+   for(let j=0;j<20;j++){
+    const x=45+j*31;g.beginPath();g.moveTo(x,y);g.lineTo(340+(x-340)*.89,y-28);g.stroke()
+   }
+   g.fillStyle='#64574c';g.fillRect(34,y,612,3);
+   g.fillStyle='#161516';g.fillRect(34,y+3,612,3)
+  }
+  g.fillStyle='rgba(212,224,242,.063)';g.beginPath();g.moveTo(407,0);g.lineTo(w,0);g.lineTo(w,h);g.lineTo(552,h);g.fill();
+  g.fillStyle='#131317';g.fillRect(0,0,w,14);g.fillRect(0,h-14,w,14)
+ });
+ rect(0,.489,.6167,.437,.313,surface(0xffffff,pane,.31));
+ box(0,.806,.613,.166,.057,.006,charcoal,.003);
+ const clock=texture(480,144,(g,w,h)=>{
+  g.fillStyle='#151618';g.fillRect(0,0,w,h);
+  g.fillStyle='#f6dcb1';g.font='62px monospace';g.textAlign='center';g.fillText('12:30',240,91);
+  g.fillStyle='#c8c3b9';g.font='40px sans-serif';g.fillText('−',42,85);g.fillText('+',438,85)
+ });
+ rect(0,.806,.6165,.157,.046,basic(0xffffff,1,clock));
+ for(const k of [-1,1]){
+  const x=k*.205;
+  cyl(x,.808,.614,.0305,.009,rim).rotation.x=hp;
+  cyl(x,.808,.627,.027,.022,silver,.026).rotation.x=hp;
+  cyl(x,.808,.638,.024,.002,steel).rotation.x=hp;
+  ring(x,.808,.638,.0245,.0011,silver,0);
+  box(x,.826,.64,.0018,.011,.0015,white);
+  for(let i=-5;i<=5;i++){
+   const a=i*.483;
+   box(x+sin(a)*.037,.808+cos(a)*.037,.611,.0017,i%5?.0026:.005,.0013,steel).rotation.z=-a
+  }
+  box(k*.23,.705,.637,.018,.021,.054,steel,.003)
+ }
+ box(0,.705,.665,.517,.019,.016,silver,.004);
+ box(0,.697,.664,.503,.004,.013,rim,.001);
+ hit('oven',0,.563,.624,.601,.596,.088,showOven)
+}
+function buildHob(){
+ // 30 × 51 cm glass, with an independent touch strip along the near edge.
+ box(0,.002,0,.298,.004,.508,black,.0018);
+ box(0,.006,0,.3,.007,.51,surface(0x16171a,null,.28),.0032);
+ const top=texture(600,1020,(g,w,h)=>{
+  const glass=g.createLinearGradient(0,0,w,h);
+  glass.addColorStop(0,'#333338');glass.addColorStop(.46,'#1e1e21');glass.addColorStop(1,'#121315');
+  g.fillStyle=glass;g.fillRect(0,0,w,h);
+  g.save();g.translate(w/2,h/2);g.scale(w/.294,h/.504);
+  function circle(x,z,r,start=0,end=tau){
+   g.beginPath();g.arc(x,z,r,start,end);g.stroke()
+  }
+  function line(x,z,X,Z){g.beginPath();g.moveTo(x,z);g.lineTo(X,Z);g.stroke()}
+  g.strokeStyle='#a5a3a0';g.lineWidth=.00145;
+  for(const {z,r} of hobZones){
+   circle(0,z,r);
+   line(-.008,z,.008,z);line(0,z-.008,0,z+.008);
+   for(const a of [0,hp,PI,PI+hp]){
+    line((r-.007)*cos(a),z+(r-.007)*sin(a),(r+.002)*cos(a),z+(r+.002)*sin(a))
+   }
+  }
+  g.lineWidth=.00085;g.strokeStyle='#66666a';line(-.112,.169,.112,.169);
+  g.strokeStyle='#dbd9d4';g.lineWidth=.00165;g.lineCap='round';
+  circle(-.104,.208,.009,-1.03,PI+1.03);line(-.104,.196,-.104,.207);
+  for(let i=0;i<2;i++){
+   const x=-.048+i*.072;
+   circle(x-.011,.202,.0038);circle(x-.011,.214,.0038);
+   g.fillStyle='#dbd9d4';g.beginPath();g.arc(x-.011,.202+i*.012,.003,0,tau);g.fill();
+   line(x+.001,.208,x+.014,.208)
+  }
+  line(.073,.208,.086,.208);line(.105,.208,.119,.208);line(.112,.201,.112,.215);
+  g.restore()
+ });
+ rect(0,.0097,0,.294,.504,surface(0xffffff,top,.185),0,-hp);
+ hit('hob',0,.009,0,.304,.019,.514,()=>showOven(1))
+}
+
+function installOven(){
+ readOven();
+ ovenTones.forEach(([label,hex],i)=>{
+  const button=$('ovenTone'+i);
+  button.title=label;button.setAttribute('aria-label',label);
+  button.style.cssText='--grain:'+hex;
+  button.onclick=()=>paintOven(i)
+ });
+ for(let i=0;i<3;i++)$('ovenView'+i).onclick=()=>focusOven(i);
+ $('ovenColor').oninput=e=>paintOven(ovenTones.length,e.target.value);
+ $('ovenButton').onclick=()=>showOven();
+ $('ovenDone').onclick=closeOven;
+ $('ovenReset').onclick=()=>paintOven(0);
+ paintOven(ovenFinish.tone,ovenFinish.custom,false)
+}
+function paintOven(tone,custom=ovenFinish.custom,persist=true){
+ if(!Number.isInteger(tone)||tone<0||tone>ovenTones.length||!/^#[0-9a-f]{6}$/i.test(custom))return;
+ Object.assign(ovenFinish,{tone,custom});
+ const [name,color]=ovenTones[tone]||[custom.toUpperCase(),custom];
+ enamel.color.set(color);
+ $('ovenToneName').textContent=name;
+ ovenTones.forEach((_,i)=>$('ovenTone'+i).setAttribute('aria-pressed',i===tone));
+ $('ovenColor').value=custom;
+ $('ovenColor').style.outline=tone===ovenTones.length?'2px solid #47382b':'';
+ if(persist)try{localStorage.setItem(ovenKey,JSON.stringify(ovenFinish))}catch{}
+ wake()
+}
+function showOven(angle=0){
+ if(!fitted.value)setFurnished(true);
+ jump(0);ovenEdit=true;
+ $('ovenPanel').hidden=false;document.body.classList.add('ovenEdit');
+ focusOven(angle)
+}
+function hideOven(){
+ ovenEdit=false;$('ovenPanel').hidden=true;document.body.classList.remove('ovenEdit')
+}
+function closeOven(){
+ if(!ovenEdit)return;
+ hideOven();stop();viewMode='units';pose();updateUI()
+}
+function focusOven(i){
+ ovenAngle=i;viewMode=['oven','hob','units'][i];
+ for(let k=0;k<3;k++)$('ovenView'+k).setAttribute('aria-pressed',k===i);
+ pose()
+}
+function ovenCamera(){
+ if(ovenAngle===1)aim(1.82,4.986,2.035,1.82,5.63,.90);
+ else if(ovenAngle===2)aim(3.128,3.37,1.49,2.104,5.54,1.125);
+ else aim(2.361,4.52,1.315,1.82,5.48,.609)
+}
+function ovenProjection(w,h,photo=false){
+ const stack=w<900&&h>540||w<560;
+ const side=photo||stack?0:min(386,w*.465);
+ const bottom=photo||!stack?0:min(244,h*.48);
+ const head=photo||h<=540?0:80;
+ const [x,y]=[[.49,.469],[.299,.301],[.881,.66]][ovenAngle];
+ const tan=max(x*h/(w-side),y*h/max(120,h-head-bottom));
+ camera.fov=2*Math.atan(min(2.2,tan))*180/PI;
+ if(!photo)camera.setViewOffset(w,h,side*.5,(bottom-head)*.5,w,h)
 }
 
 const defaults={w:285,d:175,right:true},dims={...defaults};
@@ -4079,6 +4295,7 @@ function setLights(id){
 function switchLight(id){bulbs[id]=!bulbs[id];setLights(id)}
 function toggleStrip(){strip.value=1-strip.value;updateUI();wake()}
 function setFurnished(v){
+ if(ovenEdit)closeOven();
  if(choosing)closeDining();
  if(curtainEdit)closeCurtains();
  if(tvEditor)closeTV();
@@ -4131,7 +4348,7 @@ function project(){
  if(art&&h>535)fov=max(fov,2*Math.atan(.136*h/(h-410))*180/PI);
  if(sizing)fov=r<.86?101:81;
  camera.fov=fov;
- if(roomEdit||viewMode==="arranged")livingProjection(w,h);else if(tvEditor)tvProjection(w,h);else if(curtainEdit)windowProjection(w,h);else if(selected===0&&viewMode!=='walk')diningProjection(w,h);
+ if(roomEdit||viewMode==="arranged")livingProjection(w,h);else if(tvEditor)tvProjection(w,h);else if(ovenEdit)ovenProjection(w,h);else if(curtainEdit)windowProjection(w,h);else if(selected===0&&viewMode!=='walk')diningProjection(w,h);
  if(sizing){
   if(w<=650&&h>535)camera.setViewOffset(w,h,0,min(152,h*.193),w,h);
   else camera.setViewOffset(w,h,min(w*.205,190),0,w,h)
@@ -4161,7 +4378,7 @@ function pose(){
    aim(x,2.623,1.345,tvWall.x,.618,.909)
   }
  }else if(selected===0){
-  if(curtainEdit)windowCamera();else kitchenCamera()
+  if(ovenEdit)ovenCamera();else if(curtainEdit)windowCamera();else kitchenCamera()
  }else aim(...layouts[selected].slice(2,8));
  project()
 }
@@ -4182,7 +4399,7 @@ function setDoor(d,val){
  d.a=d.pivot.localToWorld(V());d.b=d.pivot.localToWorld(V(d.side*d.len,0,0))
 }
 function jump(i){
- hideDiningPicker();hideCurtains();hideTV();hideRoom();
+ hideOven();hideDiningPicker();hideCurtains();hideTV();hideRoom();
  clearTimeout(notice);$('callout').classList.remove('show');
  stop();map.close();popup.hidden=true;document.body.classList.remove('edit');sizing=false;tray.hidden=true;
  selected=room=i;viewMode='home';
@@ -4286,7 +4503,7 @@ function freeLook(){
 }
 const caster=new T.Raycaster();
 function tap(x,y,act){
- if(roomEdit||sizing||choosing||curtainEdit)return;
+ if(ovenEdit||roomEdit||sizing||choosing||curtainEdit)return;
  camera.updateMatrixWorld();
  caster.setFromCamera({x:x/innerWidth*2-1,y:1-y/innerHeight*2},camera);
  const ray=caster.ray;
@@ -4306,6 +4523,7 @@ function tap(x,y,act){
    if(p)continue
   }
   if(tvEditor&&h.key!=='tv'||h.key==='tv'&&(room!==1||!fitted.value))continue;
+  if((h.key==='oven'||h.key==='hob')&&(room!==0||!fitted.value))continue;
   if(h.key==='window'&&room!==0)continue;
   if((h.key==='window'||h.key==='strip'||h.key==='art')&&!fitted.value)continue;
   if(test([h.b]))what=h.run
@@ -4333,6 +4551,7 @@ function tap(x,y,act){
 }
 function cancelPointer(){pointer=null;wake()}
 canvas.onpointerdown=e=>{
+ if(ovenEdit){if(!popup.hidden){popup.hidden=true;updateUI()}else closeOven();return}
  if(roomEdit){finishRoom();return}
  if(curtainEdit){closeCurtains();return}
  if(choosing){closeDining();return}
@@ -4359,9 +4578,9 @@ canvas.onpointerup=e=>{
  const tapOnly=!pointer.drag;cancelPointer();if(tapOnly)tap(e.clientX,e.clientY,true)
 };
 canvas.onpointercancel=canvas.onlostpointercapture=e=>{if(e.pointerId===pointer?.id)cancelPointer()};
-canvas.ondblclick=()=>{if(tvEditor)return;camera.rotation.x=-.069;walk=null;wake()};
+canvas.ondblclick=()=>{if(tvEditor||ovenEdit)return;camera.rotation.x=-.069;walk=null;wake()};
 canvas.onwheel=e=>{
- if(roomEdit||sizing||choosing||curtainEdit||tvEditor||e.ctrlKey)return;e.preventDefault();freeLook();
+ if(ovenEdit||roomEdit||sizing||choosing||curtainEdit||tvEditor||e.ctrlKey)return;e.preventDefault();freeLook();
  const u=clamp(-e.deltaY*(e.deltaMode?.037:.00156),-.21,.21);
  if(u*scrollLeft<0)scrollLeft=0;
  scrollLeft=clamp(scrollLeft+u,-.27,.27);wake()
@@ -4381,8 +4600,8 @@ window.addEventListener('blur',stop);document.addEventListener('visibilitychange
 window.addEventListener('pagehide',stop);
 window.addEventListener('keydown',e=>{
  if(e.metaKey||e.ctrlKey||e.altKey||map.open||help.open)return;
- if(e.key==='Escape'){stop();closeEdit();closeDining();closeCurtains();closeTV();finishRoom();popup.hidden=true;if(viewMode==='art')jump(1);if(viewMode==='blue')jump(3);if(room===2&&viewMode!=='walk')jump(2);return}
- if(roomEdit||sizing||choosing||curtainEdit||tvEditor||e.target?.id==='loveWidth')return;
+ if(e.key==='Escape'){stop();closeEdit();closeOven();closeDining();closeCurtains();closeTV();finishRoom();popup.hidden=true;if(viewMode==='art')jump(1);if(viewMode==='blue')jump(3);if(room===2&&viewMode!=='walk')jump(2);return}
+ if(ovenEdit||roomEdit||sizing||choosing||curtainEdit||tvEditor||e.target?.id==='loveWidth')return;
  if(['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code)){
   e.preventDefault();freeLook();keys.add(e.code);wake()
  }
@@ -4395,7 +4614,7 @@ function showMap(){
  map.showModal()
 }
 function interfaceSetup(){
- installBedroom();
+ installBedroom();installOven();
  $('hallArtButton').onclick=()=>viewMode==='blue'?jump(3):hallArt();
  const places=[[2.783,4.773],[10.06,2.315],[2.186,1.505],[6.058,3.727],[5.783,.932],[4.373,5.275],[13.926,1.731]];
  layouts.forEach(([name,area],i)=>{
@@ -4405,7 +4624,7 @@ function interfaceSetup(){
   const b=document.createElement('button');b.dataset.go=i;b.textContent=name;$('links').append(b)
  });
  for(let b of document.querySelectorAll('[data-go]'))b.onclick=()=>jump(+b.dataset.go);
- document.querySelectorAll('.close').forEach(b=>{b.setAttribute('aria-label','Закрыть');b.onclick=()=>{if(b.closest('dialog'))b.closest('dialog').close();else if(curtainEdit)closeCurtains();else if(tvEditor)closeTV();else if(roomEdit)finishRoom();else if(choosing)closeDining();else if(sizing)closeEdit()}});
+ document.querySelectorAll('.close').forEach(b=>{b.setAttribute('aria-label','Закрыть');b.onclick=()=>{if(b.closest('dialog'))b.closest('dialog').close();else if(ovenEdit)closeOven();else if(curtainEdit)closeCurtains();else if(tvEditor)closeTV();else if(roomEdit)finishRoom();else if(choosing)closeDining();else if(sizing)closeEdit()}});
  for(const d of [map,help])d.onclick=e=>{if(e.target===d)d.close()};
  $('title').onclick=$('plan').onclick=showMap;
  $('instructions').onclick=()=>{stop();popup.hidden=true;help.showModal()};
@@ -4436,6 +4655,9 @@ function saveShot(){
   if(roomEdit){
    camera.clearViewOffset();livingProjection(innerWidth,innerHeight,true);camera.updateProjectionMatrix();
    const a=Math.tan(camera.fov*PI/360);smat.uniforms.frustum.value.set(a*camera.aspect,a)
+  }else if(ovenEdit){
+   camera.clearViewOffset();ovenProjection(innerWidth,innerHeight,true);camera.updateProjectionMatrix();
+   const a=Math.tan(camera.fov*PI/360);smat.uniforms.frustum.value.set(a*camera.aspect,a)
   }else if(viewMode==='blue'){
    camera.clearViewOffset();
    const a=max(.372/camera.aspect,.57);
@@ -4455,10 +4677,11 @@ function saveShot(){
    link.href=URL.createObjectURL(blob);link.download='Kvartira-'+layouts[room][8]+(room===2||viewMode==='blue'?'-'+viewMode:'')+(roomEdit?'-room-'+roomTopic+'-'+living.desk:'')+(tvEditor?'-tv-'+tv.inches+'-'+tv.center+'-'+viewMode+'-'+(tv.power?'on':'off'):'')+(room===0&&diningRoot.visible?'-'+(dining.type+1)+'-'+dining.tone+'-'+(dining.guests?4:2)+'-'+viewMode:'')+(room===0&&curtainRoot.visible?'-curtain'+curtains.style+'-'+curtains.tone:'')+'.jpg';
    document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(link.href),15000)
   },'image/jpeg',.962);
-  if(roomEdit||curtainEdit||tvEditor||viewMode==='blue')project();
+  if(ovenEdit||roomEdit||curtainEdit||tvEditor||viewMode==='blue')project();
  }
 function route(){
  const key=location.hash.slice(1),index=layouts.findIndex(o=>o[8]===key);
+ if(key==='oven'||key==='hob'){showOven(key==='hob'?1:0);return}
  if(key==='blue'){hallArt();return}
  if(['bed','wardrobe','vanity','alcove','love'].includes(key)){bedView(key);return}
  jump(index<0?0:index);if(key==='art')seeArt();if(key==='table')selectDining();if(key==='curtains')selectCurtains();if(key==='tv')showTV();const section=['desk','plants','drapes','lounge'].indexOf(key);if(section>=0)editRoom(section)
